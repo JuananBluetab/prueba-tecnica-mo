@@ -53,3 +53,21 @@ with DAG(
         task_id='diferencia_tiempo',
         diff_date='2025-01-01 00:00:00'
     )
+
+# En Airflow, una Connection representa la configuración de acceso a un sistema externo.
+# Contiene información como host, puerto, esquema, usuario, contraseña, tokens o claves
+# adicionales, y se define y gestiona desde la interfaz de Airflow o mediante variables
+# de entorno. La Connection no ejecuta ninguna lógica, solo almacena credenciales y
+# parámetros de conexión de forma centralizada y segura.
+
+# Un Hook es una abstracción de Airflow que encapsula la lógica necesaria para conectarse
+# a un sistema externo utilizando una Connection. El Hook recupera la Connection
+# correspondiente, inicializa el cliente adecuado (por ejemplo HTTP, base de datos, etc.)
+# y expone métodos de alto nivel para interactuar con dicho sistema (peticiones HTTP,
+# ejecución de consultas, envío de datos, etc.).
+
+# La principal diferencia es que la Connection es pasiva (configuración),
+# mientras que el Hook es activo (lógica de conexión y comunicación).
+# Esta separación permite desacoplar credenciales del código, reutilizar conexiones
+# entre diferentes DAGs y operadores, mejorar la seguridad y facilitar el mantenimiento
+# y la observabilidad de los pipelines en Airflow.
