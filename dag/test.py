@@ -1,6 +1,7 @@
 from airflow import DAG
 from airflow.providers.standard.operators.empty import EmptyOperator   # DummyOperator desfasado
 from datetime import datetime, timedelta
+from airflow.sdk import TaskGroup
 
 default_args = {
     'owner': 'airflow',
@@ -23,3 +24,11 @@ with DAG(
     end = EmptyOperator(task_id="end")
 
     start >> end
+
+    N = 6  # número de tareas dummy
+
+    with TaskGroup('tasks_n') as tareas_n:
+        task_n=[EmptyOperator(task_id=f'task_{i}') for i in range(1, N+1)]
+        for i in range(0, N, 2):        # Impares
+            for j in range(1, N, 2):    # Pares
+                task_n[i] >> task_n[j]
